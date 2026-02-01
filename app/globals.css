@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0
+    }
+
+    to {
+      height: var(--radix-accordion-content-height)
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height)
+    }
+
+    to {
+      height: 0
+    }
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+
+    100% {
+      transform: translateY(0px);
+    }
+  }
+
+  @keyframes fade-in-up {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scale-in {
+    0% {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 
+  Theme: B2B SaaS (Stripe/Linear Inspired)
+  Colors: Slate Neutrals, Soft Professional Green
+*/
+
+/* Light Mode */
+/* Light Mode - Enhanced Vibrancy */
+:root {
+  --background: 210 40% 98%;
+  /* Soft Blue-White */
+  --foreground: 222.2 47.4% 11.2%;
+  /* Deep Navy Text */
+  --foreground-heading: 222.2 47.4% 11.2%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 47.4% 11.2%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 47.4% 11.2%;
+
+  --primary: 151 65% 42%;
+  /* Richer Emerald */
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+
+  --muted: 210 40% 90%;
+  --muted-foreground: 215.4 16.3% 40%;
+
+  --accent: 210 40% 94%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 214.3 31.8% 88%;
+  /* Slightly stronger borders */
+  --input: 214.3 31.8% 88%;
+  --ring: 151 65% 42%;
+
+  --radius: 0.75rem;
+  /* More rounded, modern feel (12px) */
+}
+
+/* Dark Mode - Deep Midnight */
+.dark {
+  --background: 224 71% 4%;
+  /* Deep Midnight Blue */
+  --foreground: 213 31% 91%;
+  --foreground-heading: 210 40% 98%;
+
+  --card: 224 71% 6%;
+  /* Slightly lighter than bg */
+  --card-foreground: 213 31% 91%;
+
+  --popover: 224 71% 6%;
+  --popover-foreground: 213 31% 91%;
+
+  --primary: 151 65% 48%;
+  /* Vibrant Green for dark mode */
+  --primary-foreground: 222.2 47.4% 11.2%;
+
+  --secondary: 217.2 32.6% 12%;
+  --secondary-foreground: 210 40% 98%;
+
+  --muted: 217.2 32.6% 12%;
+  --muted-foreground: 215 20.2% 65.1%;
+
+  --accent: 217.2 32.6% 12%;
+  --accent-foreground: 210 40% 98%;
+
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 217.2 32.6% 12%;
+  --input: 217.2 32.6% 12%;
+  --ring: 151 65% 48%;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    /* Vibrant Aurora Gradient for Light Mode - Richer & Smoother */
+    background-image:
+      radial-gradient(at 0% 0%, hsla(210, 100%, 85%, 0.3) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, hsla(150, 100%, 80%, 0.3) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(210, 100%, 85%, 0.2) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, hsla(150, 100%, 80%, 0.2) 0px, transparent 50%);
+    background-attachment: fixed;
+    @apply antialiased selection:bg-emerald-200 selection:text-emerald-900;
+  }
+
+  .dark body {
+    /* Deep Aurora Gradient for Dark Mode - More mysterious */
+    background-image:
+      radial-gradient(at 0% 0%, hsla(224, 71%, 15%, 1) 0px, transparent 100%),
+      radial-gradient(at 50% 0%, hsla(210, 80%, 40%, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, hsla(151, 65%, 30%, 0.15) 0px, transparent 50%);
+    background-color: hsl(224 71% 4%);
+    /* Ensure base dark color */
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: hsl(var(--foreground-heading, var(--foreground)));
+  }
+}
+
+/* Custom Scrollbar for Premium Feel */
+@layer utilities {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.4);
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.6);
+  }
+}
