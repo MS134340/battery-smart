@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Confidence-Aware Multilingual Voicebot for Driver Support
 
-## Getting Started
+AI-powered multilingual voice assistant designed to provide safe, hands-free driver support through speech recognition, confidence-aware response generation, and natural voice feedback.
 
-First, run the development server:
+## Problem Statement
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Drivers often need navigation assistance, emergency information, or general support while keeping their hands on the wheel and eyes on the road.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Traditional assistants may:
+- Misinterpret speech
+- Produce unreliable responses
+- Fail under multilingual conditions
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+This project introduces confidence-aware response validation to improve safety and reliability.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Features
 
-## Learn More
+- Real-time Speech-to-Text
+- Multilingual Language Understanding
+- Confidence-Aware Response Selection
+- Low-confidence fallback mechanism
+- Text-to-Speech Response Generation
+- Hands-free Driver Assistance
+- Context-aware Conversation Flow
+- Safety-focused Interaction Design
 
-To learn more about Next.js, take a look at the following resources:
+## System Architecture
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Speech Input
+     │
+     ▼
+Speech Recognition
+     │
+     ▼
+Language Detection
+     │
+     ▼
+Intent Processing
+     │
+     ▼
+Confidence Estimator
+ ┌───────────────┐
+ │ Confidence > T│
+ └───────────────┘
+      │
+      ▼
+ Response Engine
+      │
+      ▼
+ Text-to-Speech
+      │
+      ▼
+ Voice Output
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Tech Stack
 
-## Deploy on Vercel
+| Component | Technology |
+|------------|------------|
+| Frontend | Streamlit |
+| NLP | Transformers |
+| ASR | Whisper |
+| TTS | gTTS / Coqui TTS |
+| Backend | Python |
+| ML Framework | PyTorch |
+| Deployment | Docker |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Novel Contribution
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Unlike conventional voice assistants, this system evaluates prediction confidence before generating responses.
+
+Benefits:
+- Reduces incorrect responses
+- Improves multilingual robustness
+- Enhances safety for drivers
+- Enables fallback strategies when uncertainty is high
+
+## Workflow
+
+1. User speaks query
+2. Speech converted to text
+3. Language detected
+4. Intent identified
+5. Confidence score calculated
+6. Response generated or fallback triggered
+7. Speech output delivered
+
+## Key Achievements
+
+- Built multilingual conversational AI assistant
+- Implemented confidence-aware response validation
+- Developed speech-to-text and text-to-speech pipeline
+- Improved response reliability through uncertainty estimation
+- Designed driver-focused hands-free interaction system
