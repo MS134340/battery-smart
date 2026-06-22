@@ -24,33 +24,6 @@ This project introduces confidence-aware response validation to improve safety a
 - Context-aware Conversation Flow
 - Safety-focused Interaction Design
 
-## System Architecture
-
-Speech Input
-     │
-     ▼
-Speech Recognition
-     │
-     ▼
-Language Detection
-     │
-     ▼
-Intent Processing
-     │
-     ▼
-Confidence Estimator
- ┌───────────────┐
- │ Confidence > T│
- └───────────────┘
-      │
-      ▼
- Response Engine
-      │
-      ▼
- Text-to-Speech
-      │
-      ▼
- Voice Output
 
 ## Tech Stack
 
